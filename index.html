@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Secret Vault</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- CENÁRIO DO JOGO -->
+
+    <div class="cenario" id="cenario">
+
+        <!-- ANIMAÇÃO DO COFRE -->
+
+        <img
+            src="imagens/cofre-abrindo.gif"
+            id="animacaoCofre"
+            alt="Cofre abrindo"
+        >
+
+        <div class="jogo">
+
+            <header>
+                <h1>THE SECRET VAULT</h1>
+            </header>
+
+            <main>
+
+                <h2 class="instrucao">
+                    Digite um número entre 1 e 50:
+                </h2>
+
+                <!-- CAMPO PARA DIGITAR -->
+
+                <input
+                    type="number"
+                    id="numero"
+                    min="1"
+                    max="50"
+                    placeholder="Digite aqui..."
+                >
+
+                <!-- BOTÃO DE TENTATIVA -->
+
+                <button id="botaoTentar" onclick="verificarNumero()">
+                    TENTAR ABRIR
+                </button>
+
+                <!-- MENSAGEM DO JOGO -->
+
+                <p id="mensagem">
+                    Digite um número para começar!
+                </p>
+
+                <!-- TENTATIVAS -->
+
+                <p id="tentativas">
+                    Tentativas restantes: 7
+                </p>
+
+                <!-- BOTÃO REINICIAR -->
+
+                <button id="botaoReiniciar" onclick="reiniciarJogo()">
+                    JOGAR NOVAMENTE
+                </button>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- CAIXA SUSPENSA DE VITÓRIA -->
+
+    <div id="overview" class="overview">
+
+        <div class="caixa-vitoria">
+
+            <h2>Cofre desbloqueado!</h2>
+
+            <p id="resultado"></p>
+
+            <button onclick="reiniciarJogo()">
+                JOGAR NOVAMENTE
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
