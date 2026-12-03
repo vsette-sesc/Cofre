@@ -1,6 +1,3 @@
-
-/* CONFIGURAÇÕES GERAIS */
-
 * {
     margin: 0;
     padding: 0;
@@ -9,83 +6,146 @@
 
 body {
     background-color: #211522;
-
     min-height: 100vh;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     font-family: "Courier New", monospace;
     color: #482b32;
 }
 
-/* CENÁRIO */
-
 .cenario {
     position: relative;
-
     width: min(100vw, 1100px);
-
     aspect-ratio: 1535 / 1024;
-
+    /* Fundo padrão por dentro da casa */
     background-image: url("../imagens/fundo-fechado.png");
     background-size: 100% 100%;
     background-repeat: no-repeat;
-
     overflow: hidden;
 }
 
-/* ANIMAÇÃO DO COFRE */
+/* Fundo alternativo para quando estiver do lado de fora */
+.cenario.externo {
+    background-image: url("../imagens/fundo-externo.png");
+}
 
+/* Esconde os elementos do jogo enquanto estiver na cena externa */
+.cenario.externo .jogo {
+    display: none;
+}
+
+/* ESTILOS DA ABERTURA (VISUAL NOVEL) */
+.dialogo-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.35);
+    z-index: 5;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 30px;
+}
+
+.janela-falas {
+    position: relative;
+    width: 90%;
+    max-width: 950px;
+    background-color: #f5c17d;
+    border: 6px solid #a45c3e;
+    box-shadow: 0 8px 0 #211522;
+    padding: 25px 30px 20px 30px;
+    color: #482b32;
+    font-family: inherit;
+    z-index: 2;
+}
+
+/* Posiciona o sprite logo acima do nome, ficando levemente atrás da caixa */
+.sprite-personagem {
+    position: absolute;
+    bottom: 92%;
+    left: 15px;
+    height: 220px;
+    width: auto;
+    object-fit: contain;
+    z-index: -1;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+.nome-tag {
+    position: absolute;
+    top: -22px;
+    left: 20px;
+    background-color: #895078;
+    color: #ffe0a4;
+    border: 4px solid #59344f;
+    padding: 3px 15px;
+    font-weight: bold;
+    font-size: clamp(10px, 1.4vw, 16px);
+    z-index: 3;
+}
+
+.texto-falas {
+    font-size: clamp(11px, 1.6vw, 18px);
+    font-weight: bold;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    min-height: 45px;
+}
+
+#botaoAvancar {
+    background-color: #895078;
+    color: #ffe0a4;
+    border: 4px solid #59344f;
+    padding: 8px 18px;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: clamp(10px, 1.3vw, 15px);
+    cursor: pointer;
+    float: right;
+}
+
+.escondido {
+    display: none !important;
+}
+
+/* JOGO DO COFRE */
 #animacaoCofre {
     display: none;
-
     position: absolute;
-
-    top: 28%;
-    left: 39.4%;
-
-    width: 21.5%;
-    height: 29%;
-
+    top: 24.5%;
+    left: 36.8%;
+    width: 26.5%;
+    height: 33.5%;
     z-index: 2;
     pointer-events: none;
 }
 
-/* ÁREA PRINCIPAL DO JOGO */
-
 .jogo {
     width: 100%;
     height: 100%;
-
     position: absolute;
     top: 0;
     left: 0;
-
     z-index: 3;
-
     text-align: center;
 }
 
-/* TÍTULO */
-
 header {
     position: absolute;
-
     top: 2.5%;
     left: 26%;
-
     width: 48%;
     height: 14%;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     background-color: #e9a75f;
     border: 5px solid #9b593b;
-
     box-shadow: 0 6px 0 #482b32;
 }
 
@@ -94,49 +154,33 @@ header h1 {
     color: #482b32;
 }
 
-/* INSTRUÇÃO */
-
 .instrucao {
     position: absolute;
-
     top: 18.5%;
     left: 31%;
-
     width: 38%;
     height: 7%;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     background-color: #e9a75f;
     border: 4px solid #9b593b;
-
     font-size: clamp(9px, 1.3vw, 16px);
 }
 
-/* CAMPO DE NÚMERO */
-
 #numero {
     position: absolute;
-
     top: 57.5%;
     left: 34.5%;
-
     width: 31%;
     height: 7.5%;
-
     padding: 10px;
-
     background-color: #f8d9a0;
     border: 5px solid #a66a48;
-
     color: #482b32;
-
     font-family: inherit;
     font-size: clamp(10px, 1.5vw, 18px);
     font-weight: bold;
-
     text-align: center;
     outline: none;
 }
@@ -145,31 +189,21 @@ header h1 {
     color: #94765f;
 }
 
-/* BOTÃO TENTAR */
-
 #botaoTentar {
     position: absolute;
-
     top: 66.5%;
     left: 36.5%;
-
     width: 27%;
     height: 7.5%;
-
     background-color: #895078;
     color: #ffe0a4;
-
     border: 5px solid #59344f;
     box-shadow: 0 5px 0 #30202e;
-
     font-family: inherit;
     font-weight: bold;
     font-size: clamp(10px, 1.5vw, 18px);
-
     cursor: pointer;
 }
-
-/* EFEITOS DOS BOTÕES */
 
 button:hover {
     filter: brightness(1.15);
@@ -185,51 +219,35 @@ button:disabled {
     cursor: not-allowed;
 }
 
-/* MENSAGEM */
-
 #mensagem {
     position: absolute;
-
     top: 75.5%;
     left: 29%;
-
     width: 42%;
     height: 8%;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     background-color: #f5c17d;
     border: 5px solid #a45c3e;
-
     font-size: clamp(10px, 1.5vw, 18px);
     font-weight: bold;
 }
 
-/* TENTATIVAS */
-
 #tentativas {
     position: absolute;
-
     top: 84.5%;
     left: 32%;
-
     width: 36%;
     height: 7%;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     background-color: #e9a75f;
     border: 4px solid #9b593b;
-
     font-size: clamp(9px, 1.3vw, 16px);
     font-weight: bold;
 }
-
-/* ALERTA DAS DUAS TENTATIVAS */
 
 #tentativas.alerta {
     color: #a32222;
@@ -237,57 +255,36 @@ button:disabled {
 }
 
 @keyframes piscar {
-    from {
-        opacity: 1;
-    }
-
-    to {
-        opacity: 0.4;
-    }
+    from { opacity: 1; }
+    to { opacity: 0.4; }
 }
-
-/* BOTÃO REINICIAR */
 
 #botaoReiniciar {
     display: none;
-
     position: absolute;
-
     top: 93%;
     left: 39%;
-
     width: 22%;
     height: 6%;
-
     background-color: #526c50;
     color: #ffe0a4;
-
     border: 4px solid #344c38;
-
     font-family: inherit;
     font-weight: bold;
     font-size: clamp(8px, 1vw, 13px);
-
     cursor: pointer;
 }
 
-/* CAIXA SUSPENSA */
-
 .overview {
     position: fixed;
-
     top: 0;
     left: 0;
-
     width: 100%;
     height: 100%;
-
     background-color: rgba(20, 12, 25, 0.85);
-
     display: none;
     justify-content: center;
     align-items: center;
-
     z-index: 10;
 }
 
@@ -295,22 +292,15 @@ button:disabled {
     display: flex;
 }
 
-/* CONTEÚDO DA VITÓRIA */
-
 .caixa-vitoria {
     background-color: #f5c17d;
     border: 8px solid #a45c3e;
-
     color: #482b32;
-
     width: 85%;
     max-width: 450px;
-
     padding: 35px;
     text-align: center;
-
     box-shadow: 10px 10px 0 #211522;
-
     animation: aparecer 0.5s;
 }
 
@@ -326,44 +316,32 @@ button:disabled {
 
 .caixa-vitoria button {
     padding: 15px 20px;
-
     background-color: #895078;
     color: #ffe0a4;
-
     border: 5px solid #59344f;
-
     font-family: inherit;
     font-weight: bold;
-
     cursor: pointer;
 }
-
-/* ANIMAÇÃO DA VITÓRIA */
 
 @keyframes aparecer {
     from {
         transform: scale(0.5);
         opacity: 0;
     }
-
     to {
         transform: scale(1);
         opacity: 1;
     }
 }
 
-/* ADAPTAÇÃO PARA TELAS PEQUENAS */
-
 @media (max-width: 650px) {
-
     body {
         justify-content: flex-start;
         overflow-x: auto;
     }
-
     .cenario {
         width: 650px;
         flex-shrink: 0;
     }
-
 }

@@ -1,32 +1,40 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Secret Vault</title>
-
+    <title>9 vidas, 7 tentativas</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-    <!-- CENÁRIO DO JOGO -->
+    <!-- Começa com a classe 'externo' para mostrar o lado de fora -->
+    <div class="cenario externo" id="cenario">
 
-    <div class="cenario" id="cenario">
+        <!-- ABERTURA: Caixa de Diálogo estilo Visual Novel -->
+        <div id="caixaDialogo" class="dialogo-container">
+            <div class="janela-falas">
+                <!-- Sprite do gatinho posicionado dentro da janela, logo acima da tag de nome -->
+                <img id="spriteGato" src="imagens/gato-neutro.png" alt="Gatinho" class="sprite-personagem">
+                
+                <div id="nomePersonagem" class="nome-tag">Gatinho</div>
+                <p id="textoFalas" class="texto-falas">Psiu! Ei, humano! Você chegou bem a tempo.</p>
+                <button id="botaoAvancar" onclick="proximaFala()">Continuar ▶</button>
+            </div>
+        </div>
 
-        <!-- ANIMAÇÃO DO COFRE -->
-
+        <!-- Animação do cofre abrindo -->
         <img
             src="imagens/cofre-abrindo.gif"
             id="animacaoCofre"
             alt="Cofre abrindo"
         >
 
+        <!-- Jogo principal -->
         <div class="jogo">
 
             <header>
-                <h1>THE SECRET VAULT</h1>
+                <h1>9 VIDAS, 7 TENTATIVAS</h1>
             </header>
 
             <main>
@@ -34,8 +42,6 @@
                 <h2 class="instrucao">
                     Digite um número entre 1 e 50:
                 </h2>
-
-                <!-- CAMPO PARA DIGITAR -->
 
                 <input
                     type="number"
@@ -45,25 +51,17 @@
                     placeholder="Digite aqui..."
                 >
 
-                <!-- BOTÃO DE TENTATIVA -->
-
                 <button id="botaoTentar" onclick="verificarNumero()">
                     TENTAR ABRIR
                 </button>
-
-                <!-- MENSAGEM DO JOGO -->
 
                 <p id="mensagem">
                     Digite um número para começar!
                 </p>
 
-                <!-- TENTATIVAS -->
-
                 <p id="tentativas">
                     Tentativas restantes: 7
                 </p>
-
-                <!-- BOTÃO REINICIAR -->
 
                 <button id="botaoReiniciar" onclick="reiniciarJogo()">
                     JOGAR NOVAMENTE
@@ -75,22 +73,15 @@
 
     </div>
 
-    <!-- CAIXA SUSPENSA DE VITÓRIA -->
-
+    <!-- Tela de Vitória (Overview) -->
     <div id="overview" class="overview">
-
         <div class="caixa-vitoria">
-
             <h2>Cofre desbloqueado!</h2>
-
             <p id="resultado"></p>
-
             <button onclick="reiniciarJogo()">
                 JOGAR NOVAMENTE
             </button>
-
         </div>
-
     </div>
 
     <script src="js/script.js"></script>
